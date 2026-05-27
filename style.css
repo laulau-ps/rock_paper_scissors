@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Audiowide", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    padding: 15px;
+    align-items: center;
+    justify-content: center;
+    background: #f6f7fb;
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 535px;
+    width: 100%;
+    padding: 2rem 5rem;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+
+    & .display-section {
+        & .result-images {
+            display: flex;
+            gap: 7rem;
+            justify-content: center;
+
+            & img {
+                width: 100px;
+            }
+
+            & .user-result img {
+                transform: rotate(90deg);
+            }
+
+            & .bot-result img {
+                transform: rotate(-90deg) rotateY(180deg);
+            }
+        }
+
+        & .game-status {
+            text-align: center;
+            font-size: 2rem;
+            color: #7d2ae8;
+            margin: 1.5rem 0;
+        }
+    }
+
+    & .choices-container {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        margin-top: 2.5rem;
+        justify-content: space-evenly;
+
+        & .choice-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            background: none;
+            border: none;
+
+            & img {
+                width: 50px;
+                pointer-events: none;
+            }
+
+            & p {
+                color: #7d2ae8;
+                font-size: 1.2rem;
+                margin-top: 1rem;
+            }
+
+            &:hover, &.active {
+                opacity: 1;
+            }
+        }
+    }
+
+    &.shaking {
+        & .user-result {
+            transform-origin: left;
+            animation: userShake 0.7s ease infinite;
+        }
+
+        & .bot-result {
+            transform-origin: right;
+            animation: botShake 0.7s ease infinite;
+        }
+
+        & .choices-container {
+            pointer-events: none;
+        }
+    }
+}
+
+@keyframes userShake {
+    50% { transform: rotate(10deg); }
+}
+
+@keyframes botShake {
+    50% { transform: rotate(-10deg); }
+}
+
+@media (max-width: 768px) {
+    .game-wrapper {
+        padding: 2rem;
+        & .result-images img { width: 80px; }
+    }
+}

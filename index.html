@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jokenpô Moderno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-wrapper">
+        <section class="display-section">
+            <div class="result-images">
+                <figure class="user-result">
+                    <img src="images/rock.png" alt="Mão do Usuário">
+                </figure>
+                <figure class="bot-result">
+                    <img src="images/rock.png" alt="Mão do BOT">
+                </figure>
+            </div>
+            <h2 class="game-status">Vamos Jogar!</h2>
+        </section>
+
+        <nav class="choices-container">
+            <button class="choice-btn" data-index="0">
+                <img src="images/rock.png" alt="Pedra">
+                <p>Pedra</p>
+            </button>
+            <button class="choice-btn" data-index="1">
+                <img src="images/paper.png" alt="Papel">
+                <p>Papel</p>
+            </button>
+            <button class="choice-btn" data-index="2">
+                <img src="images/scissors.png" alt="Tesoura">
+                <p>Tesoura</p>
+            </button>
+        </nav>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
